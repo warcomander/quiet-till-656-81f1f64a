@@ -32,12 +32,17 @@ def check_entry(line: str) -> str:
     """
     if "\n" in line or "\r" in line:
         raise ValueError("entry must be exactly one line")
+    if line != line.strip():
+        raise ValueError("entry must not carry leading or trailing space")
     if not 1 <= len(line) <= 160:
         raise ValueError(f"entry must be 1-160 chars, got {len(line)}")
     if len(line) >= 2 and line[0] == line[-1] and line[0] in "\"'":
         raise ValueError("entry must not be wrapped in quotes")
-    if "6:56" not in line or not line.endswith("never existed."):
-        raise ValueError("entry lost its snooze math or its closer")
+    anchors = ("Nine more, deal?", "quiet till 6:56", "no shower")
+    if any(anchor not in line for anchor in anchors):
+        raise ValueError("entry lost a clause of the bargain")
+    if not line.endswith("never existed."):
+        raise ValueError("entry lost its closer")
     return line
 
 
